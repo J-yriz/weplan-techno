@@ -52,13 +52,13 @@
             <span class="inline-flex min-h-11 items-center rounded-full bg-[#FFF1C2] px-4 text-xs font-semibold text-[#682D03]">
                 Trial tersisa 24 hari
             </span>
-            <button
-                type="button"
-                wire:click="openPackageModal"
-                class="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-[#F0F1F4] px-5 text-sm font-medium text-[#242528] transition-colors hover:bg-[#E5E7EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#242528]"
+            <a
+                href="{{ route('vendor.subscription') }}"
+                wire:navigate
+                class="inline-flex min-h-11 items-center justify-center rounded-full bg-[#F0F1F4] px-5 text-sm font-medium text-[#242528] transition-colors hover:bg-[#E5E7EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#242528]"
             >
                 Lihat Paket
-            </button>
+            </a>
         </div>
     </div>
 
@@ -256,13 +256,13 @@
 
                         <div class="flex shrink-0 flex-row items-center justify-between gap-3 sm:flex-col sm:items-end sm:gap-2">
                             <span class="text-xs font-medium text-[#525561]">{{ $item['metaRight'] }}</span>
-                            <button
-                                type="button"
-                                wire:click="openOffering({{ $item['id'] }})"
-                                class="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-[#242528] px-5 text-xs font-semibold text-white transition-colors hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#242528]"
+                            <a
+                                href="{{ route('vendor.offerings.show', $item['id']) }}"
+                                wire:navigate
+                                class="inline-flex min-h-11 items-center justify-center rounded-full bg-[#242528] px-5 text-xs font-semibold text-white transition-colors hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#242528]"
                             >
                                 Buka Offering
-                            </button>
+                            </a>
                         </div>
                     </article>
                 @empty
@@ -298,13 +298,13 @@
             </div>
 
             <div class="mt-6 flex flex-wrap gap-2">
-                <button
-                    type="button"
-                    wire:click="openPackageModal"
-                    class="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-white px-4 text-xs font-semibold text-[#242528] transition-colors hover:bg-[#F0F1F4]"
+                <a
+                    href="{{ route('vendor.subscription') }}"
+                    wire:navigate
+                    class="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-4 text-xs font-semibold text-[#242528] transition-colors hover:bg-[#F0F1F4]"
                 >
                     Detail masa trial
-                </button>
+                </a>
                 <a
                     href="{{ route('profile.edit') }}"
                     wire:navigate
@@ -374,12 +374,13 @@
 
                     <ul class="mt-3 space-y-2.5">
                         @foreach($selected['items'] as $line)
+                            @php($lineSubtotal = \App\Support\VendorDummyData::formatRupiah(((int) $line['qty']) * ((int) $line['unitPrice'])))
                             <li class="flex items-center justify-between gap-3 rounded-xl bg-white px-3.5 py-2.5 text-sm">
                                 <div>
                                     <p class="font-medium text-[#242528]">{{ $line['name'] }}</p>
-                                    <p class="text-xs text-[#525561]">{{ $line['qty'] }}</p>
+                                    <p class="text-xs text-[#525561]">{{ $line['qty'] }} {{ $line['unit'] }}</p>
                                 </div>
-                                <span class="font-semibold tabular-nums text-[#242528]">{{ $line['subtotal'] }}</span>
+                                <span class="font-semibold tabular-nums text-[#242528]">{{ $lineSubtotal }}</span>
                             </li>
                         @endforeach
                     </ul>

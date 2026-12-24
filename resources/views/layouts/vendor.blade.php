@@ -7,12 +7,13 @@
         class="min-h-screen bg-white text-[#242528] antialiased"
         x-data="{
             mobileMenuOpen: false,
+            helpOpen: false,
             closeMenu() {
                 this.mobileMenuOpen = false;
                 this.$nextTick(() => this.$refs.mobileMenuButton?.focus());
             }
         }"
-        @keydown.escape.window="if (mobileMenuOpen) closeMenu()"
+        @keydown.escape.window="if (mobileMenuOpen) closeMenu(); if (helpOpen) helpOpen = false;"
     >
         <div class="flex min-h-screen flex-col lg:flex-row">
             <!-- Mobile Header -->
@@ -93,9 +94,11 @@
                             </a>
 
                             <a
-                                href="#offering-terbaru"
+                                href="{{ route('vendor.offerings.show') }}"
+                                wire:navigate
                                 @click="mobileMenuOpen = false"
-                                class="flex min-h-11 items-center gap-3 rounded-full px-4 text-sm font-medium text-[#525561] hover:bg-[#F0F1F4] hover:text-[#242528]"
+                                aria-current="{{ request()->routeIs('vendor.offerings.*') ? 'page' : 'false' }}"
+                                class="flex min-h-11 items-center gap-3 rounded-full px-4 text-sm font-medium {{ request()->routeIs('vendor.offerings.*') ? 'border border-[#768D24] bg-[#D6FC69] text-[#242528]' : 'text-[#525561] hover:bg-[#F0F1F4] hover:text-[#242528]' }}"
                             >
                                 <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                     <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
@@ -103,19 +106,20 @@
                                     <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
                                     <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
                                 </svg>
-                                <span>Offering terbaru</span>
+                                <span>Offering Privat</span>
                             </a>
 
-                            <button
-                                type="button"
-                                @click="mobileMenuOpen = false; window.Livewire?.dispatch('open-package-modal')"
-                                class="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-full px-4 text-left text-sm font-medium text-[#525561] hover:bg-[#F0F1F4] hover:text-[#242528]"
+                            <a
+                                href="{{ route('vendor.subscription') }}#paket-vendor"
+                                wire:navigate
+                                @click="mobileMenuOpen = false"
+                                class="flex min-h-11 items-center gap-3 rounded-full px-4 text-sm font-medium text-[#525561] hover:bg-[#F0F1F4] hover:text-[#242528]"
                             >
                                 <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7m-12 3h16v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8Z" />
                                 </svg>
                                 <span>Paket & Layanan</span>
-                            </button>
+                            </a>
 
                             <a
                                 href="{{ route('profile.edit') }}"
@@ -130,24 +134,26 @@
                                 <span>Profil Vendor</span>
                             </a>
 
-                            <button
-                                type="button"
-                                @click="mobileMenuOpen = false; window.Livewire?.dispatch('open-package-modal')"
-                                class="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-full px-4 text-left text-sm font-medium text-[#525561] hover:bg-[#F0F1F4] hover:text-[#242528]"
+                            <a
+                                href="{{ route('vendor.subscription') }}"
+                                wire:navigate
+                                @click="mobileMenuOpen = false"
+                                aria-current="{{ request()->routeIs('vendor.subscription') ? 'page' : 'false' }}"
+                                class="flex min-h-11 items-center gap-3 rounded-full px-4 text-sm font-medium {{ request()->routeIs('vendor.subscription') ? 'border border-[#768D24] bg-[#D6FC69] text-[#242528]' : 'text-[#525561] hover:bg-[#F0F1F4] hover:text-[#242528]' }}"
                             >
                                 <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                     <rect x="4" y="5.5" width="16" height="14.5" rx="2.5" />
                                     <path stroke-linecap="round" d="M8 3.5v4M16 3.5v4M4 10h16" />
                                 </svg>
-                                <span>Trial & Langganan</span>
-                            </button>
+                                <span>Langganan Vendor</span>
+                            </a>
                         </div>
                     </div>
 
                     <div class="space-y-2 border-t border-[#E5E7EB] pt-4">
                         <button
                             type="button"
-                            @click="mobileMenuOpen = false; window.Livewire?.dispatch('open-help-modal')"
+                            @click="mobileMenuOpen = false; helpOpen = true;"
                             class="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-full px-4 text-left text-sm font-medium text-[#525561] hover:bg-[#F0F1F4] hover:text-[#242528]"
                         >
                             <span class="inline-flex size-6 items-center justify-center rounded-full bg-[#F0F1F4] text-xs font-semibold text-[#242528]">?</span>
@@ -182,76 +188,79 @@
                 </a>
 
                 <nav aria-label="Menu utama" class="flex flex-col items-center gap-2.5">
-                        <a
-                            href="{{ route('dashboard') }}"
-                            wire:navigate
-                            title="Dashboard"
-                            aria-label="Dashboard"
-                            aria-current="{{ request()->routeIs('dashboard') ? 'page' : 'false' }}"
-                            class="inline-flex size-11 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#242528] {{ request()->routeIs('dashboard') ? 'border border-[#768D24] bg-[#D6FC69] text-[#242528]' : 'text-[#525561] hover:bg-[#F0F1F4] hover:text-[#242528]' }}"
-                        >
-                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5Z" />
-                            </svg>
-                        </a>
+                    <a
+                        href="{{ route('dashboard') }}"
+                        wire:navigate
+                        title="Dashboard"
+                        aria-label="Dashboard"
+                        aria-current="{{ request()->routeIs('dashboard') ? 'page' : 'false' }}"
+                        class="inline-flex size-11 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#242528] {{ request()->routeIs('dashboard') ? 'border border-[#768D24] bg-[#D6FC69] text-[#242528]' : 'text-[#525561] hover:bg-[#F0F1F4] hover:text-[#242528]' }}"
+                    >
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5Z" />
+                        </svg>
+                    </a>
 
-                        <a
-                            href="#offering-terbaru"
-                            title="Offering terbaru"
-                            aria-label="Lompat ke Offering terbaru"
-                            class="inline-flex size-11 items-center justify-center rounded-full text-[#525561] transition-colors hover:bg-[#F0F1F4] hover:text-[#242528] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#242528]"
-                        >
-                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
-                                <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
-                                <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
-                                <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
-                            </svg>
-                        </a>
+                    <a
+                        href="{{ route('vendor.offerings.show') }}"
+                        wire:navigate
+                        title="Offering Privat"
+                        aria-label="Offering Privat"
+                        aria-current="{{ request()->routeIs('vendor.offerings.*') ? 'page' : 'false' }}"
+                        class="inline-flex size-11 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#242528] {{ request()->routeIs('vendor.offerings.*') ? 'border border-[#768D24] bg-[#D6FC69] text-[#242528]' : 'text-[#525561] hover:bg-[#F0F1F4] hover:text-[#242528]' }}"
+                    >
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
+                            <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
+                            <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
+                            <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
+                        </svg>
+                    </a>
 
-                        <button
-                            type="button"
-                            @click="window.Livewire?.dispatch('open-package-modal')"
-                            title="Paket & Layanan"
-                            aria-label="Lihat Paket & Layanan"
-                            class="inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-[#525561] transition-colors hover:bg-[#F0F1F4] hover:text-[#242528] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#242528]"
-                        >
-                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7m-12 3h16v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8Z" />
-                            </svg>
-                        </button>
+                    <a
+                        href="{{ route('vendor.subscription') }}#paket-vendor"
+                        wire:navigate
+                        title="Paket & Layanan"
+                        aria-label="Paket & Layanan"
+                        class="inline-flex size-11 items-center justify-center rounded-full text-[#525561] transition-colors hover:bg-[#F0F1F4] hover:text-[#242528] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#242528]"
+                    >
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7m-12 3h16v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8Z" />
+                        </svg>
+                    </a>
 
-                        <a
-                            href="{{ route('profile.edit') }}"
-                            wire:navigate
-                            title="Profil Vendor"
-                            aria-label="Profil dan pengaturan akun"
-                            class="inline-flex size-11 items-center justify-center rounded-full text-[#525561] transition-colors hover:bg-[#F0F1F4] hover:text-[#242528] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#242528]"
-                        >
-                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                <circle cx="12" cy="8" r="3.5" />
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5.5 19.5a6.5 6.5 0 0 1 13 0" />
-                            </svg>
-                        </a>
+                    <a
+                        href="{{ route('profile.edit') }}"
+                        wire:navigate
+                        title="Profil Vendor"
+                        aria-label="Profil dan pengaturan akun"
+                        class="inline-flex size-11 items-center justify-center rounded-full text-[#525561] transition-colors hover:bg-[#F0F1F4] hover:text-[#242528] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#242528]"
+                    >
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <circle cx="12" cy="8" r="3.5" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5.5 19.5a6.5 6.5 0 0 1 13 0" />
+                        </svg>
+                    </a>
 
-                        <button
-                            type="button"
-                            @click="window.Livewire?.dispatch('open-package-modal')"
-                            title="Trial & Langganan"
-                            aria-label="Info Trial dan Langganan"
-                            class="inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-[#525561] transition-colors hover:bg-[#F0F1F4] hover:text-[#242528] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#242528]"
-                        >
-                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                <rect x="4" y="5.5" width="16" height="14.5" rx="2.5" />
-                                <path stroke-linecap="round" d="M8 3.5v4M16 3.5v4M4 10h16" />
-                            </svg>
-                        </button>
+                    <a
+                        href="{{ route('vendor.subscription') }}"
+                        wire:navigate
+                        title="Langganan Vendor"
+                        aria-label="Langganan Vendor"
+                        aria-current="{{ request()->routeIs('vendor.subscription') ? 'page' : 'false' }}"
+                        class="inline-flex size-11 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#242528] {{ request()->routeIs('vendor.subscription') ? 'border border-[#768D24] bg-[#D6FC69] text-[#242528]' : 'text-[#525561] hover:bg-[#F0F1F4] hover:text-[#242528]' }}"
+                    >
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <rect x="4" y="5.5" width="16" height="14.5" rx="2.5" />
+                            <path stroke-linecap="round" d="M8 3.5v4M16 3.5v4M4 10h16" />
+                        </svg>
+                    </a>
                 </nav>
 
                 <div class="flex flex-col items-center gap-3">
                     <button
                         type="button"
-                        @click="window.Livewire?.dispatch('open-help-modal')"
+                        @click="helpOpen = true"
                         title="Panduan Vendor"
                         aria-label="Buka Panduan Vendor"
                         class="inline-flex size-11 cursor-pointer items-center justify-center rounded-full bg-[#F0F1F4] text-sm font-semibold text-[#242528] transition-colors hover:bg-[#E5E7EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#242528]"
@@ -307,6 +316,53 @@
             <main class="min-w-0 flex-1 bg-white">
                 {{ $slot }}
             </main>
+        </div>
+
+        <!-- Shared Panduan Vendor Modal -->
+        <div
+            x-show="helpOpen"
+            x-cloak
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="shared-help-modal-title"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4"
+        >
+            <div class="fixed inset-0 bg-[#242528]/40" @click="helpOpen = false" aria-hidden="true"></div>
+
+            <div class="relative z-10 w-full max-w-lg rounded-3xl bg-white p-6 sm:p-7">
+                <div class="flex items-start justify-between gap-4">
+                    <h3 id="shared-help-modal-title" class="text-xl font-semibold text-[#242528]">
+                        Panduan Workspace Vendor
+                    </h3>
+
+                    <button
+                        type="button"
+                        @click="helpOpen = false"
+                        aria-label="Tutup panduan"
+                        class="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F0F1F4] text-[#242528] hover:bg-[#E5E7EB]"
+                    >
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="mt-4 space-y-3 text-sm leading-relaxed text-[#4F4F4F]">
+                    <p>Workspace Vendor menggunakan data contoh untuk meninjau alur Dashboard, Offering Privat, dan Langganan Vendor.</p>
+                    <p>Di halaman <strong>Offering Privat</strong>, Vendor dapat mengunci atau membuka kembali form tanpa menonaktifkan percakapan.</p>
+                    <p>Status <strong>Applied</strong> aktif hanya setelah Customer dan Vendor sama-sama menyetujui penawaran.</p>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button
+                        type="button"
+                        @click="helpOpen = false"
+                        class="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-[#242528] px-5 text-sm font-semibold text-white hover:bg-black"
+                    >
+                        Tutup
+                    </button>
+                </div>
+            </div>
         </div>
 
         @persist('toast')

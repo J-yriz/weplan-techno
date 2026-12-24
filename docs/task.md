@@ -19,13 +19,13 @@ Fokus pada seluruh alur kerja Vendor, termasuk Offering sisi Vendor dan status l
 - [x] **`design/05 Vendor Dashboard.png`**: Vendor Dashboard (`Dapur Sari`)
   - Left navigation rail Vendor (`resources/views/layouts/vendor.blade.php`) dan mobile drawer
   - KPI `Offering baru`, grafik batang kapsul `Ringkasan Offering` dengan filter status, progres profil `80%`, daftar `Offering terbaru`, callout `Trial 30 hari`, modal detail Offering, Paket, dan Panduan (`app/Livewire/Vendor/Dashboard.php`, `resources/views/livewire/vendor/dashboard.blade.php`)
-- [ ] **`design/06 Vendor Offering Workspace.png`**: Offering Privat Vendor (`Form Open`)
+- [x] **`design/06 Vendor Offering Workspace.png`**: Offering Privat Vendor (`Form Open`) (`app/Livewire/Vendor/OfferingWorkspace.php`, `resources/views/livewire/vendor/offering-workspace.blade.php`)
   - Split layout 8/4 (`Form Offering` + `Payment Checkpoints` + footer `Persetujuan Deal` di kiri; `Percakapan` + `Change History` + catatan privasi di kanan)
   - Aksi `Kunci form`, `Setujui Deal`, `Tambah/Ubah/Hapus item`, `Perbarui` checkpoint, `Simpan Perubahan`, dan `Preview Customer`
-- [ ] **`design/11 Offering Vendor • Form terkunci.png`**: State Offering Terkunci (`Form Locked`)
+- [x] **`design/11 Offering Vendor • Form terkunci.png`**: State Offering Terkunci (`Form Locked`) (`app/Livewire/Vendor/OfferingWorkspace.php`, `resources/views/livewire/vendor/offering-workspace.blade.php`)
   - Mode read-only saat form dikunci (`Buka kembali form`, badge `Vendor sudah setuju`, persetujuan `1 / 2`, aksi `Not Deal`)
   - Memastikan kolom chat tetap aktif saat form terkunci (`Chat aktif · Form terkunci`)
-- [ ] **`design/09 Langganan Vendor.png`**: Halaman Langganan & Trial Vendor
+- [x] **`design/09 Langganan Vendor.png`**: Halaman Langganan & Trial Vendor (`app/Livewire/Vendor/Subscription.php`, `resources/views/livewire/vendor/subscription.blade.php`)
   - Hero countdown `24 hari tersisa`, status paket yang dikelola Admin, dan informasi kebijakan non-auto-billing
   - Menghubungkan tautan tombol `Lihat Paket` dan ikon kalender di rail Vendor ke halaman ini
 
@@ -70,7 +70,7 @@ Fokus pada pemilihan Event dari profil Vendor, Offering sisi Customer, serta pan
 
 | Anggota | Area | Total Layar | Selesai | Sisa |
 | :--- | :--- | :---: | :---: | :---: |
-| **Fajar** | Vendor Workspace (`05`, `06`, `11`, `09`) | 4 | 1 (`05`) | 3 |
+| **Fajar** | Vendor Workspace (`05`, `06`, `11`, `09`) | 4 | 4 (`05`, `06`, `11`, `09`) | 0 |
 | **Alip** | Customer Planning & Discovery (`01`, `07`, `02`, `03`) | 4 | 0 | 4 |
 | **Zul** | Customer Offering, Profil Vendor & Admin (`08`, `04`, `10`) | 3 | 0 | 3 |
-| **Total** | **Seluruh layar `design/`** | **11** | **1** | **10** |
+| **Total** | **Seluruh layar `design/`** | **11** | **4** | **7** |
