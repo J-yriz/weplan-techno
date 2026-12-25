@@ -49,6 +49,15 @@
                     {{ __('Log in') }}
                 </flux:button>
             </div>
+            <div class="flex items-center justify-end">
+                <a
+    href="{{ route('customer.dashboard') }}"
+    wire:navigate
+    class="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#F0F1F4] px-5 text-sm font-medium text-[#242528] hover:bg-[#E5E7EB]"
+>
+    Masuk sebagai Customer (Demo)
+</a>
+            </div>
         </form>
 
         <div class="space-x-1 text-sm text-center rtl:space-x-reverse text-zinc-600 dark:text-zinc-400">
