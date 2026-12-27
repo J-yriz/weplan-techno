@@ -7,7 +7,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-#[Layout('layouts::vendor')]
+#[Layout('layouts::vendor-layout')]
 #[Title('Offering Vendor')]
 class OfferingWorkspace extends Component
 {

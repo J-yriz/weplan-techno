@@ -8,7 +8,7 @@ use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-#[Layout('layouts::vendor')]
+#[Layout('layouts::vendor-layout')]
 #[Title('Dashboard Vendor')]
 class Dashboard extends Component
 {

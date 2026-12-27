@@ -6,7 +6,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-#[Layout('layouts::vendor')]
+#[Layout('layouts::vendor-layout')]
 #[Title('Langganan Vendor')]
 class Subscription extends Component
 {
