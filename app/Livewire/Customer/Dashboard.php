@@ -1,13 +1,12 @@
 <?php
 
-
 namespace App\Livewire\Customer;
+
 use Livewire\Attributes\Layout;
-use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-#[Layout('layouts::vendor-customer')]
+#[Layout('layouts::customer-layout')]
 #[Title('Customer Dashboard')]
 
 class Dashboard extends Component

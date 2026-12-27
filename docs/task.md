@@ -17,7 +17,7 @@ Dokumen ini membagi implementasi 11 layar referensi pada direktori `design/` ber
 Fokus pada seluruh alur kerja Vendor, termasuk Offering sisi Vendor dan status langganan/trial.
 
 - [x] **`design/05 Vendor Dashboard.png`**: Vendor Dashboard (`Dapur Sari`)
-  - Left navigation rail Vendor (`resources/views/layouts/vendor.blade.php`) dan mobile drawer
+  - Left navigation rail Vendor (`resources/views/layouts/vendor-layout.blade.php`) dan mobile drawer
   - KPI `Offering baru`, grafik batang kapsul `Ringkasan Offering` dengan filter status, progres profil `80%`, daftar `Offering terbaru`, callout `Trial 30 hari`, modal detail Offering, Paket, dan Panduan (`app/Livewire/Vendor/Dashboard.php`, `resources/views/livewire/vendor/dashboard.blade.php`)
 - [x] **`design/06 Vendor Offering Workspace.png`**: Offering Privat Vendor (`Form Open`) (`app/Livewire/Vendor/OfferingWorkspace.php`, `resources/views/livewire/vendor/offering-workspace.blade.php`)
   - Split layout 8/4 (`Form Offering` + `Payment Checkpoints` + footer `Persetujuan Deal` di kiri; `Percakapan` + `Change History` + catatan privasi di kanan)
@@ -54,13 +54,13 @@ Fokus pada dashboard Customer, pembuatan Event, pengelolaan kebutuhan vendor per
 
 Fokus pada pemilihan Event dari profil Vendor, Offering sisi Customer, serta panel operasional Admin.
 
-- [ ] **`design/08 Profil Vendor dan Pilih Event.png`**: Profil Vendor & Pilih Event
+- [x] **`design/08 Profil Vendor dan Pilih Event.png`**: Profil Vendor & Pilih Event
   - Layout 4/8: profil vendor di kiri, daftar kartu Event selectable (`#F1FCCC` + border `#A0BA45` saat dipilih) dan quick-create Event di kanan
   - Banner footer `Setelah mulai Offering` dan penanganan kategori berstatus `Not Deal`
-- [ ] **`design/04 Customer Offering.png`**: Offering Privat Customer
+- [x] **`design/04 Customer Offering.png`**: Offering Privat Customer
   - Split 8/4 form Offering + `Change History` + chat real-time dengan badge `Offering`, tombol `Detail Event`, dan persetujuan dua pihak
   - Catatan privasi di bawah panel kanan (riwayat dan chat privat antara Customer dan Vendor)
-- [ ] **`design/10 Platform Admin.png`**: Platform Admin
+- [x] **`design/10 Platform Admin.png`**: Platform Admin
   - App shell Admin (`5 ikon` rail kiri: Operasional, Akun, Paket, Kategori, Trial/Jadwal)
   - Grid 2x2: tabel `Akun & langganan` (`Kelola akun`, `Trial / paket`, `Akses`), chip `Kategori Vendor`, form `Paket Vendor`, dan panel sage `Trial & status` beserta catatan privasi Admin
 
@@ -72,5 +72,5 @@ Fokus pada pemilihan Event dari profil Vendor, Offering sisi Customer, serta pan
 | :--- | :--- | :---: | :---: | :---: |
 | **Fajar** | Vendor Workspace (`05`, `06`, `11`, `09`) | 4 | 4 (`05`, `06`, `11`, `09`) | 0 |
 | **Alip** | Customer Planning & Discovery (`01`, `07`, `02`, `03`) | 4 | 0 | 4 |
-| **Zul** | Customer Offering, Profil Vendor & Admin (`08`, `04`, `10`) | 3 | 0 | 3 |
+| **Zul** | Customer Offering, Profil Vendor & Admin (`08`, `04`, `10`) | 3 | 3(`08`, `04`, `10`) | 0 |
 | **Total** | **Seluruh layar `design/`** | **11** | **4** | **7** |

@@ -96,7 +96,7 @@
                             
 
                             <a
-                                href=""
+                                href="{{ route('customer.offerings.show') }}"
                                 wire:navigate
                                 @click="mobileMenuOpen = false"
                                 aria-current=""
@@ -220,7 +220,7 @@
                     
 
                     <a
-                        href=""
+                        href="{{ route('customer.offerings.show') }}"
                         wire:navigate
                         title="Offering Privat"
                         aria-label="Offering Privat"
